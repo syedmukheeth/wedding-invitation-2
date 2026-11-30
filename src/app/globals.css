@@ -1,0 +1,168 @@
+@import "tailwindcss";
+@import "../engine/engine.css";
+
+/*
+ * Design 2, Mughal Moonlight.
+ * Palette: emerald night, bone ivory, ONE accent (amber). No glows.
+ * Gradient text only on the couple's names (.foil). No dashes in any copy.
+ * Shapes: imagery uses the cusped Mughal arch; buttons and chips are pills; containers and inputs are 16px.
+ */
+@theme inline {
+  --color-bg: #0b1d17;
+  --color-bg-2: #10271f;
+  --color-bg-3: #173328;
+  --color-ink: #f0e9da;
+  --color-ink-2: #cfc6b0;
+  --color-ink-3: #a3a898;
+  --color-gold: #e0a458;
+  --color-gold-2: #f2c68c;
+  --color-gold-3: #a8722f;
+  --font-display: var(--font-ebg), var(--font-gulzar), Georgia, serif;
+  --font-caps: var(--font-ebg), var(--font-gulzar), Georgia, serif;
+  --font-local: var(--font-gulzar), var(--font-ebg), serif;
+  --font-arabic: var(--font-amiri), serif;
+}
+
+:root {
+  color-scheme: dark;
+  --accent-rgb: 224 164 88;
+  --bg-rgb: 11 29 23;
+  --panel-rgb: 23 51 40;
+  --shadow-rgb: 3 10 8;
+  --on-accent: #1b1206;
+  --arch-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 L0 38 C0 30 4 25 9 23 C9 18 13 14 18 14 C20 9 26 6 31 7 C34 3 40 1 44 2 C46 1 48 0.4 50 0 C52 0.4 54 1 56 2 C60 1 66 3 69 7 C74 6 80 9 82 14 C87 14 91 18 91 23 C96 25 100 30 100 38 L100 100 Z'/%3E%3C/svg%3E");
+  --jaali-img: url("/photos/jaali.webp");
+  --world-img: url("/photos/taj-arch.webp");
+}
+
+@supports (background-image: image-set(url("/x.avif") type("image/avif"))) {
+  :root {
+    --jaali-img: image-set(url("/photos/jaali.avif") type("image/avif"), url("/photos/jaali.webp") type("image/webp"));
+    --world-img: image-set(url("/photos/taj-arch.avif") type("image/avif"), url("/photos/taj-arch.webp") type("image/webp"));
+  }
+}
+
+/* Urdu Nastaliq needs room to breathe. */
+[data-lang="ur"] {
+  line-height: 2;
+}
+[data-lang="ur"] :is(h1, h2, h3) {
+  line-height: 1.7;
+}
+
+/* Amber foil: used only on the couple's names. */
+.foil {
+  background-image: linear-gradient(105deg, #a8722f 0%, #e0a458 24%, #f8dcb0 38%, #e7ad62 52%, #b47b33 66%, #f2c68c 84%, #c48a3e 100%);
+  background-size: 200% 100%;
+  background-position: 10% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Gate: the jaali ---------- */
+
+.jaali-world {
+  background: var(--world-img) 50% 50% / cover no-repeat;
+  will-change: transform;
+}
+.jaali-box {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, calc(100svh * 1.5));
+  aspect-ratio: 1400 / 933;
+  transform: translate(-50%, -50%);
+}
+.jaali-tile {
+  position: absolute;
+  background-image: var(--jaali-img);
+  background-repeat: no-repeat;
+  will-change: transform, opacity;
+}
+.gate-scrim {
+  pointer-events: none;
+  background: radial-gradient(70% 55% at 50% 46%, rgb(6 18 14 / 0.55), transparent 75%);
+}
+.plaque {
+  background: rgb(9 24 19 / 0.9);
+}
+.cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.35rem;
+  border-radius: 9999px;
+  background: rgb(9 24 19 / 0.82);
+  border: 1px solid rgb(242 198 140 / 0.7);
+  color: var(--color-gold-2);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px rgb(3 10 8 / 0.5);
+}
+.cta-pill::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-gold-2);
+  animation: cta-breathe 2.4s ease-in-out 3;
+}
+@keyframes cta-breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+[data-lang="ur"] .cta-pill {
+  letter-spacing: 0;
+}
+
+/* ---------- Night sky and the real moon ---------- */
+
+.night-sky {
+  background: radial-gradient(120% 80% at 50% 0%, #163a2e 0%, #0d241c 45%, var(--color-bg) 100%);
+}
+.night-sky .star {
+  position: absolute;
+  border-radius: 9999px;
+  background: #f4ead2;
+}
+.moon {
+  --sx: 34%;
+  aspect-ratio: 1;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 47% 47% at var(--sx) 50%, transparent 98%, #000 100%);
+  mask-image: radial-gradient(ellipse 47% 47% at var(--sx) 50%, transparent 98%, #000 100%);
+}
+.moon img {
+  filter: sepia(0.18) brightness(1.04);
+}
+
+/* ---------- Signature: qubool hai ---------- */
+
+.sig-copy {
+  min-height: 14rem;
+}
+.beat,
+.sig-finale {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .beat,
+  .sig-finale {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+  .sig-copy {
+    min-height: 0;
+  }
+}

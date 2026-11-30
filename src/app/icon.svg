@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0b1d17"/>
+  <path d="M12 58V30C12 25 15 22 18 21 18 18 21 15.5 24 15.5 25.5 12 28.5 10.5 31 11 31.6 10.4 31.8 10.2 32 10 32.2 10.2 32.4 10.4 33 11 35.5 10.5 38.5 12 40 15.5 43 15.5 46 18 46 21 49 22 52 25 52 30V58" fill="none" stroke="#e0a458" stroke-width="2.2"/>
+  <text x="32" y="46" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="17" fill="#f2c68c">F&amp;M</text>
+</svg>

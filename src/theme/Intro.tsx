@@ -1,0 +1,131 @@
+"use client";
+
+import { useMemo, useRef, type ReactNode } from "react";
+import { preload } from "react-dom";
+import { formatDate } from "@/engine/lib/dates";
+import { gsap, useGSAP } from "@/engine/lib/gsap";
+import { useLang } from "@/engine/lib/i18n";
+import type { ResolvedWedding } from "@/engine/types";
+import { ArchFrame } from "./ornaments";
+
+export interface IntroProps {
+  wedding: ResolvedWedding;
+  guestLine: ReactNode;
+  onOpenStart: () => void;
+  onBurst: (x: number, y: number) => void;
+  onReveal: () => void;
+  onDone: () => void;
+}
+
+/** The marble jaali photo is cut into cells (all from one image), so at rest it is the photograph. */
+const COLS = 10;
+const ROWS = 7;
+
+/**
+ * Mughal Moonlight intro. A real backlit marble jaali fills the screen; on tap its cells
+ * dissolve outward from the centre, light pours through, and the Taj appears framed by a
+ * dark Mughal arch. The camera then moves through the arch into the invitation.
+ */
+export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, onDone }: IntroProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const opening = useRef(false);
+  const { t, pick, lang } = useLang();
+  const { contextSafe } = useGSAP({ scope: root });
+  const L = (en: string, ur: string) => (lang === "ur" ? ur : en);
+
+  preload("/photos/jaali.avif", { as: "image", type: "image/avif", fetchPriority: "high" });
+  preload("/photos/taj-arch.avif", { as: "image", type: "image/avif" });
+
+  const tiles = useMemo(
+    () =>
+      Array.from({ length: ROWS * COLS }, (_, i) => {
+        const r = Math.floor(i / COLS);
+        const c = i % COLS;
+        return {
+          key: i,
+          style: {
+            left: `${((c * 100) / COLS).toFixed(4)}%`,
+            top: `${((r * 100) / ROWS).toFixed(4)}%`,
+            width: `${(100 / COLS + 0.05).toFixed(4)}%`,
+            height: `${(100 / ROWS + 0.05).toFixed(4)}%`,
+            backgroundSize: `${COLS * 100}% ${ROWS * 100}%`,
+            backgroundPosition: `${((c / (COLS - 1)) * 100).toFixed(3)}% ${((r / (ROWS - 1)) * 100).toFixed(3)}%`,
+          },
+        };
+      }),
+    [],
+  );
+
+  const open = contextSafe(() => {
+    const el = root.current;
+    if (!el || opening.current) return;
+    opening.current = true;
+    onOpenStart();
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onReveal();
+      gsap.to(el, { autoAlpha: 0, duration: 0.5, onComplete: onDone });
+      return;
+    }
+
+    const tl = gsap.timeline({ onComplete: onDone });
+    tl.to(".gate-ui", { autoAlpha: 0, y: -10, duration: 0.45, ease: "power2.in" }, 0)
+      .to(".gate-cta", { autoAlpha: 0, duration: 0.3 }, 0)
+      .to(
+        ".jaali-tile",
+        {
+          autoAlpha: 0,
+          scale: 0.5,
+          rotation: () => gsap.utils.random(-16, 16),
+          filter: "brightness(2.6)",
+          duration: 0.9,
+          ease: "power2.in",
+          stagger: { grid: [ROWS, COLS], from: "center", amount: 1.15 },
+        },
+        0.2,
+      )
+      .fromTo(".jaali-world", { scale: 1.12 }, { scale: 1, duration: 2.2, ease: "power2.out" }, 0.2)
+      .call(() => onBurst(window.innerWidth / 2, window.innerHeight * 0.42), [], 1.0)
+      .to(".jaali-world", { scale: 2.1, duration: 1.5, ease: "power2.in" }, 1.85)
+      .call(onReveal, [], 2.85)
+      .to(el, { autoAlpha: 0, duration: 0.7, ease: "power1.inOut" }, 2.95);
+  });
+
+  const names = `${pick(w.couple.a.short)} ${t("amp")} ${pick(w.couple.b.short)}`;
+
+  return (
+    <div ref={root} className="gate fixed inset-0 z-[60] overflow-hidden bg-bg" style={{ touchAction: "none" }}>
+      <div className="jaali-world absolute inset-0" aria-hidden />
+      <div className="jaali-box" aria-hidden>
+        {tiles.map((tile) => (
+          <div key={tile.key} className="jaali-tile" style={tile.style} />
+        ))}
+      </div>
+      <div className="gate-scrim absolute inset-0" aria-hidden />
+
+      <button type="button" onClick={open} className="gate-hit absolute inset-0 text-center" aria-label={`${t("openInvite")}: ${names}`}>
+        <span className="gate-ui absolute left-1/2 top-1/2 block w-[min(84vw,390px)] -translate-x-1/2 -translate-y-[56%]">
+          <span className="plaque arch-mask relative block px-7 pb-9 pt-16">
+            <ArchFrame className="pointer-events-none absolute inset-[6px] h-[calc(100%-12px)] w-[calc(100%-12px)] text-gold/70" />
+            {w.invocation ? (
+              <span lang="ar" dir="rtl" className="block font-arabic text-[22px] leading-[1.9] text-gold-2">
+                {w.invocation.line}
+              </span>
+            ) : null}
+            <span className="mt-3 block font-display text-[20px] italic text-ink">{guestLine}</span>
+            <span className="mt-1 block text-[15px] leading-snug text-ink-2">
+              {L("You are invited to the Nikah of", "آپ کو نکاح کی تقریب میں مدعو کیا جاتا ہے")}
+            </span>
+            <span className="foil mt-3 block pb-1 font-display text-[clamp(38px,11vw,52px)] italic leading-[1.15]">{names}</span>
+            <span className="mt-2 block text-[14px] text-ink-2">
+              {formatDate(w.weddingDate, lang)}, {pick(w.city)}
+            </span>
+          </span>
+        </span>
+        <span className="gate-cta absolute bottom-[8svh] left-1/2 -translate-x-1/2">
+          <span className="cta-pill">{t("tapToOpen")}</span>
+        </span>
+      </button>
+    </div>
+  );
+}
