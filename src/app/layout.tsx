@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Amiri, EB_Garamond, Gulzar } from "next/font/google";
+import { Amiri, EB_Garamond, Gulzar, Kalam } from "next/font/google";
 import "./globals.css";
 
 const garamond = EB_Garamond({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-ebg", display: "swap" });
 const amiri = Amiri({ subsets: ["arabic"], weight: "400", variable: "--font-amiri", display: "swap" });
 const gulzar = Gulzar({ subsets: ["arabic"], weight: "400", variable: "--font-gulzar", display: "swap" });
+// Handwriting, only for the envelope address.
+const kalam = Kalam({ subsets: ["latin"], weight: "400", variable: "--font-kalam", display: "swap" });
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
@@ -26,11 +28,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${garamond.variable} ${amiri.variable} ${gulzar.variable} scroll-locked`}>
+    <html lang="en" className={`${garamond.variable} ${amiri.variable} ${gulzar.variable} ${kalam.variable} scroll-locked`}>
       <body>
         {children}
         <noscript>
-          <style>{".gate{display:none!important}html.scroll-locked,html.scroll-locked body{overflow:auto!important}"}</style>
+          <style>{".ev-stage{display:none!important}"}</style>
         </noscript>
       </body>
     </html>

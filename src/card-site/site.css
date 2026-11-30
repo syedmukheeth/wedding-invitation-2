@@ -1,0 +1,130 @@
+/* Design 2 card: palette, fonts, the gota ribbon, Urdu and Arabic typesetting, the Nikah moon. */
+.card-root {
+  /* The table: Lucknow night. */
+  --table: #0b1d17;
+  --table-bg: radial-gradient(120% 80% at 50% 0%, #163328, #0b1d17 62%);
+  --on-table: #e6dfcc;
+  --on-table-soft: #a9ae9c;
+  --on-table-strong: #f7f1e3;
+  --table-accent: #e0a458;
+  /* The card: ivory, printed in deep emerald and ink, gold rules. */
+  --paper: #f7f2e6;
+  --paper-2: #efe8d6;
+  --accent: #1d5641;
+  --ink: #1d2520;
+  --ink-2: #4c564e;
+  --ink-elder: #2e3731;
+  --rule: #a8722f;
+  --field: #fffcf4;
+  --fold: rgb(20 40 30 / 0.3);
+  /* The envelope: emerald paper, gold line. */
+  --env: #12402f;
+  --env-dark: #0d3123;
+  --env-line: rgb(224 164 88 / 0.55);
+  --on-env: #f2e8d2;
+  --on-env-soft: #d8c08f;
+  --card-font: var(--font-ebg), var(--font-gulzar), Georgia, serif;
+  --card-local: var(--font-gulzar), serif;
+  --card-hand: var(--font-kalam), var(--font-gulzar), cursive;
+}
+/* Nastaliq needs tall lines and a larger size to read well. */
+.card-root[data-lang="ur"] .pk-leaf {
+  font-family: var(--font-gulzar), var(--font-ebg), serif;
+  font-size: 18px;
+  line-height: 2.1;
+}
+.card-root.elder[data-lang="ur"] .pk-leaf {
+  font-size: 21px;
+}
+.card-root [lang="ur"] .addr-name,
+.card-root [lang="ur"] .addr-to {
+  line-height: 2;
+  text-align: right;
+}
+.card-root [lang="ar"] {
+  font-family: var(--font-amiri), serif;
+}
+
+.ev-heading {
+  font-family: var(--font-gulzar), serif;
+  font-size: 22px;
+  line-height: 1.9;
+  color: var(--table-accent);
+}
+
+/* Gota: a woven gold lace ribbon across the envelope. */
+.gota {
+  position: absolute;
+  top: 33%;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  height: 12px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5px, rgb(120 70 20 / 0.35) 5px 6px),
+    linear-gradient(#e9c27a, #c9954a);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.3);
+  transition:
+    transform 0.55s ease-in,
+    opacity 0.55s ease-in;
+}
+[data-stage="opening"] .gota {
+  transform: translateX(110%);
+  opacity: 0;
+}
+
+.pk-hosts-line {
+  margin-top: 0.4em;
+  font-size: 1.05em;
+}
+.pk-dua {
+  margin: 1em 0 0.3em;
+  font-family: var(--font-amiri), serif;
+  font-size: 1.15em;
+  line-height: 2;
+  color: var(--accent);
+  text-align: center;
+}
+
+/* The Nikah page. */
+.nikah-moon {
+  margin: 0.4em auto 1em;
+}
+.moon-disc {
+  position: relative;
+  width: 150px;
+  aspect-ratio: 1;
+  margin: 0 auto 0.6em;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #0b1d17;
+}
+.moon-disc svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.moon-disc path {
+  fill: rgb(6 16 12 / 0.86);
+}
+.steps {
+  display: grid;
+  gap: 1em;
+  list-style: none;
+}
+.step-title {
+  color: var(--accent);
+  font-size: 1.1em;
+}
+.step-text {
+  font-size: 0.92em;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* The Bismillah and heading need more room than one title line. */
+.ev-front {
+  inset: 44% 8% 7%;
+  gap: 6px;
+}
