@@ -15,7 +15,6 @@ import { sanitizeGuest } from "@/engine/lib/guest";
 const LOOK = {
   bg: "#0b1d17",
   border: "#e0a458",
-  invocation: "#f2c68c",
   greeting: "#f2c68c",
   line: "#cfc6b0",
   names: "#e0a458",
@@ -37,15 +36,13 @@ async function googleFont(family: string, spec: string, text: string) {
 
 type OgFont = { name: string; data: ArrayBuffer; weight: 400 | 600; style: "normal" | "italic" };
 let fontsPromise: Promise<OgFont[]> | null = null;
-function loadFonts(invocation: string) {
+function loadFonts() {
   fontsPromise ??= Promise.all([
     googleFont("EB Garamond", "ital,wght@1,600", LATIN),
     googleFont("EB Garamond", "wght@400", LATIN),
-    googleFont("Amiri", "wght@400", invocation),
-  ]).then(([italic, regular, arabic]): OgFont[] => [
+  ]).then(([italic, regular]): OgFont[] => [
     { name: "Garamond", data: italic, weight: 600, style: "italic" },
     { name: "Garamond", data: regular, weight: 400, style: "normal" },
-    { name: "Amiri", data: arabic, weight: 400, style: "normal" },
   ]);
   fontsPromise.catch(() => {
     fontsPromise = null;
@@ -56,11 +53,20 @@ function loadFonts(invocation: string) {
 // The photo never changes per request: read it once, from the project root so it is traced into the function.
 const photo = `data:image/jpeg;base64,${await readFile(join(process.cwd(), "public/photos/og-side.jpg"), "base64")}`;
 
+// next/og cannot shape Arabic (no joining, and Amiri's tables crash its parser), so the Bismillah
+// is pre-rendered at 2x by the workspace script og-invocation.mjs (wedding-invite-engine skill).
+const invocationPng = await readFile(join(process.cwd(), "public/photos/og-invocation.png"));
+const invocation = {
+  src: `data:image/png;base64,${invocationPng.toString("base64")}`,
+  width: invocationPng.readUInt32BE(16) / 2,
+  height: invocationPng.readUInt32BE(20) / 2,
+};
+
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const guest = sanitizeGuest(url.searchParams.get("to"));
   const w = await getWedding();
-  const fonts = await loadFonts(w.invocation?.line ?? "");
+  const fonts = await loadFonts();
   const names = `${w.couple.a.short.en} & ${w.couple.b.short.en}`;
 
   const png = new ImageResponse(
@@ -81,7 +87,8 @@ export async function GET(req: Request) {
             textAlign: "center",
           }}
         >
-          <div style={{ fontFamily: "Amiri", fontSize: 34, color: LOOK.invocation }}>{w.invocation?.line ?? ""}</div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={invocation.src} width={invocation.width} height={invocation.height} alt="" />
           <div style={{ fontFamily: "Garamond", fontStyle: "italic", fontWeight: 600, fontSize: 40, color: LOOK.greeting, marginTop: 24 }}>
             {guest ? `Dear ${guest},` : "You are invited"}
           </div>
