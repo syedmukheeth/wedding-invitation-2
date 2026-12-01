@@ -17,6 +17,8 @@ export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
   const [hijri, setHijri] = useState("");
 
   useEffect(() => {
+    // Client only: depends on the browser calendar and clock, so it is set after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHijri(hijriDate(w.weddingDate, lang));
   }, [w.weddingDate, lang]);
 

@@ -56,6 +56,8 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
     [],
   );
 
+  // contextSafe only wraps the handler; the refs are read when the gate is opened, not during render.
+  // eslint-disable-next-line react-hooks/refs
   const open = contextSafe(() => {
     const el = root.current;
     if (!el || opening.current) return;

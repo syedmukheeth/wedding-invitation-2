@@ -25,6 +25,7 @@ export const wedding: WeddingConfig = {
 
   invocation: { line: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ" },
 
+  preludeClip: { src: "/clips/moon.mp4", poster: "/clips/moon.webp", focus: "50% 50%" },
   heroImage: {
     src: "/photos/taj-arch.webp",
     alt: { en: "The Taj Mahal framed by a Mughal arch", ur: "مغل محراب سے نظر آتا تاج محل" },
@@ -63,12 +64,7 @@ export const wedding: WeddingConfig = {
   },
 
   portraits: [],
-  milestones: [
-    { year: "2018", text: { en: "Met at a friend’s iftar in Aminabad, Lucknow.", ur: "امین آباد، لکھنؤ میں ایک دوست کی افطار پر ملاقات۔" } },
-    { year: "2022", text: { en: "Faraz moved to Dubai. They spoke every evening after Maghrib.", ur: "فراز دبئی چلے گئے، ہر شام مغرب کے بعد بات ہوتی رہی۔" } },
-    { year: "2025", text: { en: "Both families met over chai and said yes the same evening.", ur: "دونوں خاندان چائے پر ملے اور اسی شام ہاں ہو گئی۔" } },
-    { year: "{wedding}", text: { en: "Our Nikah, In sha Allah, and we would love you there.", ur: "ان شاء اللہ ہمارا نکاح، اور آپ کی شرکت ہمارے لیے باعثِ مسرت ہوگی۔" } },
-  ],
+  milestones: [],
 
   events: [
     {
@@ -81,6 +77,9 @@ export const wedding: WeddingConfig = {
       dressCode: { en: "Greens and yellows", ur: "سبز اور زرد" },
       swatch: "#6B8F3A",
       icon: "mehendi",
+      what: { en: "The evening before the Nikah, henna is drawn on the bride’s hands while the women of both families sing to the dholak. The groom’s name hides somewhere in her mehndi.", ur: "نکاح سے پہلے کی شام، ڈھولک کے گیتوں کے بیچ دلہن کے ہاتھوں پر مہندی لگائی جاتی ہے۔ دولہا کا نام اس کی مہندی میں کہیں چھپا ہوتا ہے۔" },
+      yourPart: { en: "Wear green or yellow. Mehndi artists are here for every guest, and the dholak is open to anyone who can sing.", ur: "سبز یا زرد پہنیں۔ ہر مہمان کے لیے مہندی لگانے والی موجود ہیں، اور ڈھولک پر ہر گانے والے کا استقبال ہے۔" },
+      clip: { src: "/clips/flowers.mp4", poster: "/clips/flowers.webp", focus: "50% 50%" },
     },
     {
       id: "nikah",
@@ -93,6 +92,17 @@ export const wedding: WeddingConfig = {
       dressCode: { en: "Traditional", ur: "روایتی" },
       swatch: "#C99A4E",
       icon: "nikah",
+      what: { en: "The Qazi asks the bride, then the groom, three times whether they accept. Each answers “Qubool hai”, the Nikahnama is signed before two witnesses, and everyone raises their hands in dua. Then comes the Rukhsati, the bride’s farewell.", ur: "قاضی صاحب پہلے دلہن سے، پھر دولہا سے تین بار پوچھتے ہیں۔ دونوں ”قبول ہے“ کہتے ہیں، دو گواہوں کے سامنے نکاح نامے پر دستخط ہوتے ہیں، اور سب دعا کے لیے ہاتھ اٹھاتے ہیں۔ پھر رخصتی ہوتی ہے۔" },
+      yourPart: { en: "Please be seated soon after Isha so the Nikah begins on time. Ladies may want a dupatta for the dua. Stay for the Rukhsati; it is the moment the families remember.", ur: "براہِ کرم عشاء کے فوراً بعد تشریف رکھیں تاکہ نکاح بروقت شروع ہو۔ دعا کے لیے خواتین دوپٹہ ساتھ رکھیں۔ رخصتی تک ضرور رکیں۔" },
+      clip: { src: "/clips/hall.mp4", poster: "/clips/hall.webp", focus: "50% 50%" },
+      signature: true,
+      steps: [
+        { name: { en: "Baraat", ur: "بارات" }, time: "19:30", what: { en: "The groom’s family arrives with the sehra and is welcomed with rose petals and ittar.", ur: "دولہا والے سہرے کے ساتھ آتے ہیں، گلاب کی پتیوں اور عطر سے استقبال ہوتا ہے۔" } },
+        { name: { en: "Ijab o Qubool", ur: "ایجاب و قبول" }, time: "20:15", what: { en: "Three times asked, three times accepted: Qubool hai.", ur: "تین بار پوچھا جاتا ہے، تین بار جواب: قبول ہے۔" } },
+        { name: { en: "Nikahnama", ur: "نکاح نامہ" }, what: { en: "Signed by the couple, two witnesses and the Qazi. The Mehr, the groom’s promised gift to the bride, is written in it.", ur: "دولہا، دلہن، دو گواہ اور قاضی دستخط کرتے ہیں۔ مہر، یعنی دولہا کی طرف سے دلہن کا حق، اسی میں لکھا جاتا ہے۔" } },
+        { name: { en: "Dua", ur: "دعا" }, what: { en: "Everyone raises their hands to pray for the couple.", ur: "سب دولہا دلہن کے لیے دعا کرتے ہیں۔" } },
+        { name: { en: "Rukhsati", ur: "رخصتی" }, time: "22:45", what: { en: "The bride leaves her parents’ home under the shade of the Quran.", ur: "دلہن قرآن کے سائے میں والدین کے گھر سے رخصت ہوتی ہے۔" } },
+      ],
       note: { en: "Nikah after Isha, followed by dinner.", ur: "عشاء کے بعد نکاح، اس کے بعد طعام۔" },
     },
     {
@@ -105,6 +115,9 @@ export const wedding: WeddingConfig = {
       dressCode: { en: "Formal", ur: "رسمی" },
       swatch: "#0F3B2E",
       icon: "walima",
+      what: { en: "The groom’s family hosts the feast that announces the marriage: Awadhi biryani, kababs and the couple’s first evening as hosts.", ur: "دولہا کے گھر والوں کی دعوت جو شادی کا اعلان ہے: اودھی بریانی، کباب، اور میزبان کی حیثیت سے دولہا دلہن کی پہلی شام۔" },
+      yourPart: { en: "Come hungry, and bring your duas for the new home.", ur: "بھوکے آئیں، اور نئے گھر کے لیے دعائیں ساتھ لائیں۔" },
+      clip: { src: "/clips/candles.mp4", poster: "/clips/candles.webp", focus: "50% 50%" },
     },
   ],
 

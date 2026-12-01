@@ -13,7 +13,7 @@ export { Intro } from "./Intro";
 export { SignatureScene } from "./SignatureScene";
 export { ArchFrame, Divider, EventIcon, InfoIcon, Mandala } from "./ornaments";
 
-export const overrides: ThemeOverrides = { Hero, signatureFirst: true };
+export const overrides: ThemeOverrides = { Hero };
 
 export const theme = {
   name: "Mughal Moonlight",
