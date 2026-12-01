@@ -11,7 +11,7 @@ const STARS = (() => {
   }));
 })();
 
-/** Peacock teal dusk sky with still stars (no twinkle loops). */
+/** Pale marble sky behind the moon; the stars are hidden on the white theme. */
 export function NightSky({ className }: { className?: string }) {
   return (
     <div className={`night-sky ${className ?? ""}`} aria-hidden>

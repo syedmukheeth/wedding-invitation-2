@@ -20,5 +20,5 @@ export const overrides: ThemeOverrides = { Hero };
 export const theme = {
   name: "Mughal Moonlight",
   /** Gulabi rose petals with a few pearl ones, as showered at the Nikah. */
-  petalColors: ["#E39A95", "#F2C2BC", "#C27A75", "#B8665F", "#ECE7DE"],
+  petalColors: ["#B5172B", "#D9465A", "#E39A95", "#C8303F", "#F2C2BC"],
 } as const;
