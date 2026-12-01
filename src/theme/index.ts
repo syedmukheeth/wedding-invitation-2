@@ -1,8 +1,10 @@
 /**
  * Theme contract. Every site's src/theme must export these names.
  *
- * Design 2, Mughal Moonlight: emerald night, bone ivory, ONE amber accent.
- * Type: EB Garamond (English), Amiri (Arabic: Bismillah and dua), Gulzar (Urdu Nastaliq).
+ * Design 2, Mughal Moonlight: Nawabi Lucknow at dusk. Peacock teal ground, chikan pearl ink,
+ * ONE dusty gulabi rose accent. No gold.
+ * Type: Bodoni Moda upright (display), Manrope (body and labels), Amiri (Bismillah and dua only),
+ * Gulzar (Urdu Nastaliq).
  * Shapes: imagery uses the cusped Mughal arch; buttons and chips are pills; containers and inputs are 16px.
  * Imagery: modest by design. No couple photos; real jaali, real Taj, real moon.
  */
@@ -17,6 +19,6 @@ export const overrides: ThemeOverrides = { Hero };
 
 export const theme = {
   name: "Mughal Moonlight",
-  /** Rose petals, as showered at the Nikah. */
-  petalColors: ["#8E1B3A", "#B02A4A", "#C94763", "#E39AA3", "#6E1530"],
+  /** Gulabi rose petals with a few pearl ones, as showered at the Nikah. */
+  petalColors: ["#E39A95", "#F2C2BC", "#C27A75", "#B8665F", "#ECE7DE"],
 } as const;

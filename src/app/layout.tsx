@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Amiri, EB_Garamond, Gulzar, Hanken_Grotesk, Newsreader } from "next/font/google";
+import { Amiri, Bodoni_Moda, Gulzar, Hanken_Grotesk, Manrope, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const garamond = EB_Garamond({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-ebg", display: "swap" });
+const bodoni = Bodoni_Moda({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-bodoni", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const amiri = Amiri({ subsets: ["arabic"], weight: "400", variable: "--font-amiri", display: "swap" });
 const gulzar = Gulzar({ subsets: ["arabic"], weight: "400", variable: "--font-gulzar", display: "swap" });
 
@@ -24,13 +25,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1d17",
+  themeColor: "#0e2626",
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${garamond.variable} ${amiri.variable} ${gulzar.variable} ${newsreader.variable} ${hanken.variable} scroll-locked`}>
+    <html lang="en" className={`${bodoni.variable} ${manrope.variable} ${amiri.variable} ${gulzar.variable} ${newsreader.variable} ${hanken.variable} scroll-locked`}>
       <body>
         {children}
       </body>

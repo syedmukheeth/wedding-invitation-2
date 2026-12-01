@@ -11,7 +11,7 @@ const STARS = (() => {
   }));
 })();
 
-/** Emerald night sky with still stars (no twinkle loops). */
+/** Peacock teal dusk sky with still stars (no twinkle loops). */
 export function NightSky({ className }: { className?: string }) {
   return (
     <div className={`night-sky ${className ?? ""}`} aria-hidden>

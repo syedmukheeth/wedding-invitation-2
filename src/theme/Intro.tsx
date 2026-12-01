@@ -22,7 +22,7 @@ const COLS = 10;
 const ROWS = 7;
 
 /**
- * Mughal Moonlight intro. A real backlit marble jaali fills the screen; on tap its cells
+ * Nawabi dusk intro. A real backlit marble jaali fills the screen; on tap its cells
  * dissolve outward from the centre, light pours through, and the Taj appears framed by a
  * dark Mughal arch. The camera then moves through the arch into the invitation.
  */
@@ -110,16 +110,16 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
           <span className="plaque arch-mask relative block px-7 pb-9 pt-16">
             <ArchFrame className="pointer-events-none absolute inset-[6px] h-[calc(100%-12px)] w-[calc(100%-12px)] text-gold/70" />
             {w.invocation ? (
-              <span lang="ar" dir="rtl" className="block font-arabic text-[22px] leading-[1.9] text-gold-2">
+              <span lang="ar" dir="rtl" className="block font-arabic text-[22px] leading-[1.9] text-ink">
                 {w.invocation.line}
               </span>
             ) : null}
-            <span className="mt-3 block font-display text-[20px] italic text-ink">{guestLine}</span>
+            <span className="display mt-3 block text-[20px] text-ink">{guestLine}</span>
             <span className="mt-1 block text-[15px] leading-snug text-ink-2">
               {L("You are invited to the Nikah of", "آپ کو نکاح کی تقریب میں مدعو کیا جاتا ہے")}
             </span>
-            <span className="foil mt-3 block pb-1 font-display text-[clamp(38px,11vw,52px)] italic leading-[1.15]">{names}</span>
-            <span className="mt-2 block text-[14px] text-ink-2">
+            <span className="foil display mt-3 block pb-1 text-[clamp(40px,11.5vw,56px)] leading-[1.08]">{names}</span>
+            <span className="mt-3 block text-[14px] tabular-nums text-ink-2">
               {formatDate(w.weddingDate, lang)}, {pick(w.city)}
             </span>
           </span>

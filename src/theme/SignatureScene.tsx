@@ -81,7 +81,7 @@ export function SignatureScene(_props: { wedding: ResolvedWedding }) {
       <div className="sig-pin relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-6 py-14 text-center">
         <NightSky className="absolute inset-0 -z-10" />
         <p className="text-[15px] text-gold">{L("Ijab o qubool", "ایجاب و قبول")}</p>
-        <h2 id="qubool-title" className="mt-2 pb-1 font-display text-[clamp(34px,8vw,54px)] italic leading-[1.2] text-ink">
+        <h2 id="qubool-title" className="display mt-3 pb-1 text-[clamp(34px,8vw,56px)] leading-[1.1] text-ink">
           {L("Three times, with all our hearts", "تین بار، پورے دل سے")}
         </h2>
         <p className="sig-hint mt-2 text-[15px] text-ink-3">
@@ -93,7 +93,7 @@ export function SignatureScene(_props: { wedding: ResolvedWedding }) {
         <div className="sig-copy relative mt-6 w-full max-w-md">
           {ordinal.map((o, i) => (
             <div key={o} className="beat">
-              <p className="text-[14px] text-gold">
+              <p className="text-[14px] font-medium tabular-nums text-gold">
                 {o} · {i + 1} / 3
               </p>
               <p lang="ur" dir="rtl" className="mt-1 font-local text-[clamp(44px,12vw,64px)] leading-[1.7] text-gold-2">

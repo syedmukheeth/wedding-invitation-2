@@ -2,35 +2,43 @@
 @import "../engine/engine.css";
 
 /*
- * Design 2, Mughal Moonlight.
- * Palette: emerald night, bone ivory, ONE accent (amber). No glows.
- * Gradient text only on the couple's names (.foil). No dashes in any copy.
+ * Design 2, Mughal Moonlight, restyled as Nawabi Lucknow at dusk.
+ * Palette: peacock teal ground, chikan pearl ink, ONE accent (dusty gulabi rose). No gold, no glows.
+ * Type: Bodoni Moda upright for display, Manrope for body and small labels,
+ * Gulzar for Urdu Nastaliq, Amiri only for the Bismillah and the dua.
+ * Two-tone rose only on the couple's names (.foil). No dashes in any copy.
  * Shapes: imagery uses the cusped Mughal arch; buttons and chips are pills; containers and inputs are 16px.
  */
 @theme inline {
-  --color-bg: #0b1d17;
-  --color-bg-2: #10271f;
-  --color-bg-3: #173328;
-  --color-ink: #f0e9da;
-  --color-ink-2: #cfc6b0;
-  --color-ink-3: #a3a898;
-  --color-gold: #e0a458;
-  --color-gold-2: #f2c68c;
-  --color-gold-3: #a8722f;
-  --font-display: var(--font-ebg), var(--font-gulzar), Georgia, serif;
-  --font-caps: var(--font-ebg), var(--font-gulzar), Georgia, serif;
-  --font-local: var(--font-gulzar), var(--font-ebg), serif;
+  --color-bg: #0e2626;
+  --color-bg-2: #14302f;
+  --color-bg-3: #1b3b3a;
+  --color-ink: #ece7de;
+  --color-ink-2: #c9c4ba;
+  --color-ink-3: #9ea7a2;
+  --color-gold: #e39a95;
+  --color-gold-2: #f2c2bc;
+  --color-gold-3: #c27a75;
+  --font-display: var(--font-bodoni), var(--font-gulzar), Georgia, serif;
+  --font-body: var(--font-manrope), var(--font-gulzar), system-ui, sans-serif;
+  --font-caps: var(--font-manrope), var(--font-gulzar), system-ui, sans-serif;
+  --font-local: var(--font-gulzar), var(--font-bodoni), serif;
   --font-arabic: var(--font-amiri), serif;
 }
 
 :root {
   color-scheme: dark;
-  --accent-rgb: 224 164 88;
-  --bg-rgb: 11 29 23;
-  --panel-rgb: 23 51 40;
-  --shadow-rgb: 3 10 8;
-  --on-accent: #1b1206;
+  --accent-rgb: 227 154 149;
+  --bg-rgb: 14 38 38;
+  --panel-rgb: 27 59 58;
+  --shadow-rgb: 4 14 14;
+  --on-accent: #0b1e1e;
   --arch-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 L0 38 C0 30 4 25 9 23 C9 18 13 14 18 14 C20 9 26 6 31 7 C34 3 40 1 44 2 C46 1 48 0.4 50 0 C52 0.4 54 1 56 2 C60 1 66 3 69 7 C74 6 80 9 82 14 C87 14 91 18 91 23 C96 25 100 30 100 38 L100 100 Z'/%3E%3C/svg%3E");
+  --frame-mask: var(--arch-mask);
+  --display-style: normal;
+  --display-weight: 500;
+  --display-tracking: -0.02em;
+  --grain-opacity: 0.04;
   --jaali-img: url("/photos/jaali.webp");
   --world-img: url("/photos/taj-arch.webp");
 }
@@ -42,6 +50,21 @@
   }
 }
 
+body {
+  font-family: var(--font-body);
+}
+
+/* Upright Bodoni display, driven by the display tokens. */
+.display {
+  font-family: var(--font-display);
+  font-style: var(--display-style);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+}
+[data-lang="ur"] .display {
+  letter-spacing: 0;
+}
+
 /* Urdu Nastaliq needs room to breathe. */
 [data-lang="ur"] {
   line-height: 2;
@@ -50,11 +73,9 @@
   line-height: 1.7;
 }
 
-/* Amber foil: used only on the couple's names. */
+/* Two-tone gulabi: used only on the couple's names. Flat, no shine, no halo. */
 .foil {
-  background-image: linear-gradient(105deg, #a8722f 0%, #e0a458 24%, #f8dcb0 38%, #e7ad62 52%, #b47b33 66%, #f2c68c 84%, #c48a3e 100%);
-  background-size: 200% 100%;
-  background-position: 10% 50%;
+  background-image: linear-gradient(180deg, var(--color-gold-2) 0%, var(--color-gold) 78%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -82,10 +103,10 @@
 }
 .gate-scrim {
   pointer-events: none;
-  background: radial-gradient(70% 55% at 50% 46%, rgb(6 18 14 / 0.55), transparent 75%);
+  background: radial-gradient(70% 55% at 50% 46%, rgb(var(--shadow-rgb) / 0.55), transparent 75%);
 }
 .plaque {
-  background: rgb(9 24 19 / 0.9);
+  background: rgb(var(--bg-rgb) / 0.92);
 }
 .cta-pill {
   display: inline-flex;
@@ -93,13 +114,15 @@
   gap: 0.65rem;
   padding: 0.75rem 1.35rem;
   border-radius: 9999px;
-  background: rgb(9 24 19 / 0.82);
-  border: 1px solid rgb(242 198 140 / 0.7);
+  background: rgb(var(--bg-rgb) / 0.84);
+  border: 1px solid rgb(var(--accent-rgb) / 0.6);
   color: var(--color-gold-2);
+  font-family: var(--font-body);
   font-size: 15px;
-  letter-spacing: 0.06em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   white-space: nowrap;
-  box-shadow: 0 10px 28px rgb(3 10 8 / 0.5);
+  box-shadow: 0 10px 28px rgb(var(--shadow-rgb) / 0.5);
 }
 .cta-pill::before {
   content: "";
@@ -127,12 +150,12 @@
 /* ---------- Night sky and the real moon ---------- */
 
 .night-sky {
-  background: radial-gradient(120% 80% at 50% 0%, #163a2e 0%, #0d241c 45%, var(--color-bg) 100%);
+  background: radial-gradient(120% 80% at 50% 0%, #1f4442 0%, #123030 45%, var(--color-bg) 100%);
 }
 .night-sky .star {
   position: absolute;
   border-radius: 9999px;
-  background: #f4ead2;
+  background: var(--color-ink);
 }
 .moon {
   --sx: 34%;
@@ -142,7 +165,7 @@
   mask-image: radial-gradient(ellipse 47% 47% at var(--sx) 50%, transparent 98%, #000 100%);
 }
 .moon img {
-  filter: sepia(0.18) brightness(1.04);
+  filter: grayscale(0.35) brightness(1.02);
 }
 
 /* ---------- Signature: qubool hai ---------- */

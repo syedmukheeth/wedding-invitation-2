@@ -9,7 +9,7 @@ import { useLang } from "@/engine/lib/i18n";
 import { Divider } from "./ornaments";
 import { Moon, NightSky } from "./sky";
 
-/** Night garden: Bismillah, the couple's names, the date in both calendars, a young crescent moon. */
+/** Dusk over the Gomti: Bismillah, the couple's names, the date in both calendars, a young crescent moon. */
 export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
   const root = useRef<HTMLElement>(null);
   const { t, pick, lang } = useLang();
@@ -61,25 +61,25 @@ export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
       ) : null}
 
       {w.invocation ? (
-        <p data-hero="a" lang="ar" dir="rtl" className="font-arabic text-[clamp(24px,6.5vw,32px)] leading-[1.9] text-gold-2">
+        <p data-hero="a" lang="ar" dir="rtl" className="font-arabic text-[clamp(24px,6.5vw,32px)] leading-[1.9] text-ink">
           {w.invocation.line}
         </p>
       ) : null}
       <div data-hero="a" className="mt-4 w-36">
-        <Divider className="w-full text-gold" />
+        <Divider className="w-full text-gold/80" />
       </div>
 
-      <h1 data-hero="b" className="mt-6 pb-2 font-display italic leading-[1.15]">
+      <h1 data-hero="b" className="display mt-6 pb-2 leading-[1.04]">
         <span className="foil block text-[clamp(58px,15vw,124px)]">{pick(w.couple.a.short)}</span>
-        <span className="my-1 block text-[18px] not-italic text-gold">{t("amp")}</span>
+        <span className="my-2 block font-display text-[26px] italic text-ink-3">{t("amp")}</span>
         <span className="foil block text-[clamp(58px,15vw,124px)]">{pick(w.couple.b.short)}</span>
       </h1>
 
-      <p data-hero="c" className="mx-auto mt-6 max-w-[32ch] text-[19px] leading-relaxed text-ink">
-        <span className="text-gold-2">{guestLine}</span>, {t("heroInvite")}
+      <p data-hero="c" className="mx-auto mt-7 max-w-[32ch] text-[18px] leading-relaxed text-ink-2">
+        <span className="font-semibold text-ink">{guestLine}</span>, {t("heroInvite")}
         <span className="mt-3 block text-[16px] text-ink-2">
           {d.weekday}, {d.day} {d.month} {d.year}
-          {hijri ? <span className="block text-gold-2">{hijri}</span> : null}
+          {hijri ? <span className="block text-ink-3">{hijri}</span> : null}
           <span className="block">{pick(w.city)}</span>
         </span>
       </p>
