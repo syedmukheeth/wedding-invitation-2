@@ -40,13 +40,13 @@
   --display-tracking: -0.02em;
   --grain-opacity: 0.04;
   --jaali-img: url("/photos/jaali.webp");
-  --world-img: url("/photos/taj-arch.webp");
+  --world-img: url("/photos/roomi-gate.webp");
 }
 
 @supports (background-image: image-set(url("/x.avif") type("image/avif"))) {
   :root {
     --jaali-img: image-set(url("/photos/jaali.avif") type("image/avif"), url("/photos/jaali.webp") type("image/webp"));
-    --world-img: image-set(url("/photos/taj-arch.avif") type("image/avif"), url("/photos/taj-arch.webp") type("image/webp"));
+    --world-img: image-set(url("/photos/roomi-gate.avif") type("image/avif"), url("/photos/roomi-gate.webp") type("image/webp"));
   }
 }
 
@@ -166,6 +166,22 @@ body {
 .moon img {
   clip-path: circle(49.5% at 50% 50%);
   filter: grayscale(1) contrast(1.05) brightness(1.04);
+}
+
+/* ---------- Prelude: the moon over the Gomti ---------- */
+/* Night footage printed on white came out as grey mud with red text on it. The prelude is a real night band
+   between the marble sections: deep emerald, the moon clip at full strength, pearl text. */
+.prelude > div {
+  background: #0a211c;
+}
+.prelude-shade {
+  background: radial-gradient(75% 60% at 50% 50%, rgb(10 33 28 / 0.25), rgb(10 33 28 / 0.88) 100%);
+}
+.prelude .prelude-line {
+  color: #f4efe6;
+}
+.prelude .prelude-sub {
+  color: #cfe0d8;
 }
 
 /* ---------- Signature: qubool hai ---------- */

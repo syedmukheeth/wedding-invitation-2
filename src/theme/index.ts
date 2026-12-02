@@ -6,7 +6,7 @@
  * Type: Bodoni Moda upright (display), Manrope (body and labels), Amiri (Bismillah and dua only),
  * Gulzar (Urdu Nastaliq).
  * Shapes: imagery uses the cusped Mughal arch; buttons and chips are pills; containers and inputs are 16px.
- * Imagery: modest by design. No couple photos; real jaali, real Taj, real moon.
+ * Imagery: modest by design. No couple photos; real jaali, real Rumi Darwaza of Lucknow, real moon.
  */
 import type { ThemeOverrides } from "@/engine/components/overrides";
 import { Hero } from "./Hero";

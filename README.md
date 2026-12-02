@@ -3,7 +3,7 @@
 A cinematic wedding invitation website for a Muslim wedding in Lucknow. This is a sample invitation with a fictional couple, Faraz and Mehreen.
 
 **What a guest sees**
-- **The jaali.** A real photograph of a carved marble jaali fills the screen. The guest taps, the screen dissolves tile by tile from the centre, and the camera moves into the Taj Mahal at night.
+- **The jaali.** A real photograph of a carved marble jaali fills the screen. The guest taps, the screen dissolves tile by tile from the centre, and the camera moves into the Rumi Darwaza of Lucknow at dusk.
 - **Their own name.** `?to=Sharma%20Family` prints "Dear Sharma Family" on the gate and in the hero. The WhatsApp link preview shows it too, via `/api/og`.
 - **English and Urdu**, with Urdu set right to left in Gulzar Nastaliq and the Arabic in Amiri.
 - **Qubool hai.** A pinned scroll scene: the three acceptances of the Nikah, one per scroll, while a real photograph of the moon waxes from a crescent to full. Then Mubarak ho, the dua for the newlyweds and a single shower of rose petals.

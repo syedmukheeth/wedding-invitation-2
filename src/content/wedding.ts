@@ -25,12 +25,12 @@ export const wedding: WeddingConfig = {
 
   invocation: { line: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ" },
 
-  preludeClip: { src: "/clips/moon.mp4", poster: "/clips/moon.webp", focus: "50% 50%" },
+  preludeClip: { src: "/clips/moon.mp4", poster: "/clips/moon.webp", focus: "27% 50%" },
   heroImage: {
-    src: "/photos/taj-arch.webp",
-    alt: { en: "The Taj Mahal framed by a Mughal arch", ur: "مغل محراب سے نظر آتا تاج محل" },
+    src: "/photos/roomi-gate.webp",
+    alt: { en: "The Rumi Darwaza of Lucknow at dusk", ur: "شام کے وقت لکھنؤ کا رومی دروازہ" },
     width: 1200,
-    height: 2133,
+    height: 1600,
     focus: "50% 50%",
   },
   city: { en: "Lucknow, Uttar Pradesh", ur: "لکھنؤ، اتر پردیش" },

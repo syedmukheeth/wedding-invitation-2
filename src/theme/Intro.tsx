@@ -23,8 +23,8 @@ const ROWS = 7;
 
 /**
  * Nawabi dusk intro. A real backlit marble jaali fills the screen; on tap its cells
- * dissolve outward from the centre, light pours through, and the Taj appears framed by a
- * dark Mughal arch. The camera then moves through the arch into the invitation.
+ * dissolve outward from the centre, light pours through, and the Rumi Darwaza of Lucknow appears
+ * at dusk, its great arch filling the screen. The camera then moves through the arch into the invitation.
  */
 export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, onDone }: IntroProps) {
   const root = useRef<HTMLDivElement>(null);
@@ -34,7 +34,7 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
   const L = (en: string, ur: string) => (lang === "ur" ? ur : en);
 
   preload("/photos/jaali.avif", { as: "image", type: "image/avif", fetchPriority: "high" });
-  preload("/photos/taj-arch.avif", { as: "image", type: "image/avif" });
+  preload("/photos/roomi-gate.avif", { as: "image", type: "image/avif" });
 
   const tiles = useMemo(
     () =>
@@ -46,8 +46,8 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
           style: {
             left: `${((c * 100) / COLS).toFixed(4)}%`,
             top: `${((r * 100) / ROWS).toFixed(4)}%`,
-            width: `${(100 / COLS + 0.05).toFixed(4)}%`,
-            height: `${(100 / ROWS + 0.05).toFixed(4)}%`,
+            width: `${(100 / COLS + 0.3).toFixed(4)}%`,
+            height: `${(100 / ROWS + 0.3).toFixed(4)}%`,
             backgroundSize: `${COLS * 100}% ${ROWS * 100}%`,
             backgroundPosition: `${((c / (COLS - 1)) * 100).toFixed(3)}% ${((r / (ROWS - 1)) * 100).toFixed(3)}%`,
           },
