@@ -79,7 +79,6 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
           autoAlpha: 0,
           scale: 0.5,
           rotation: () => gsap.utils.random(-16, 16),
-          filter: "brightness(2.6)",
           duration: 0.9,
           ease: "power2.in",
           stagger: { grid: [ROWS, COLS], from: "center", amount: 1.15 },
@@ -120,7 +119,7 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
             </span>
             <span className="foil display mt-3 block pb-1 text-[clamp(40px,11.5vw,56px)] leading-[1.08]">{names}</span>
             <span className="mt-3 block text-[14px] tabular-nums text-ink-2">
-              {formatDate(w.weddingDate, lang)}, {pick(w.city)}
+              {formatDate(w.weddingDate, lang)}{t("comma")}{pick(w.city)}
             </span>
           </span>
         </span>

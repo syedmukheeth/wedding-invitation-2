@@ -41,7 +41,7 @@ export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
           .timeline({ defaults: { ease: "expo.out", duration: 1.4 } })
           .fromTo(q(".hero-moon"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 2.4 }, 0)
           .fromTo(q('[data-hero="a"]'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0 }, 0.2)
-          .fromTo(q('[data-hero="b"]'), { autoAlpha: 0, y: 30, filter: "blur(10px)" }, { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 1.8 }, 0.35)
+          .fromTo(q('[data-hero="b"]'), { autoAlpha: 0, y: 30, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.8 }, 0.35)
           .fromTo(q('[data-hero="c"]'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, stagger: 0.12 }, 0.95);
       });
       return () => mm.revert();
@@ -76,9 +76,9 @@ export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
       </h1>
 
       <p data-hero="c" className="mx-auto mt-7 max-w-[32ch] text-[18px] leading-relaxed text-ink-2">
-        <span className="font-semibold text-ink">{guestLine}</span>, {t("heroInvite")}
+        <span className="font-semibold text-ink">{guestLine}</span>{t("comma")}{t("heroInvite")}
         <span className="mt-3 block text-[16px] text-ink-2">
-          {d.weekday}, {d.day} {d.month} {d.year}
+          {d.weekday}{t("comma")}{d.day} {d.month} {d.year}
           {hijri ? <span className="block text-ink-3">{hijri}</span> : null}
           <span className="block">{pick(w.city)}</span>
         </span>
