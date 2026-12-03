@@ -10,6 +10,9 @@ import { Divider } from "./ornaments";
 import { Moon, NightSky } from "./sky";
 
 /** Dusk over the Gomti: Bismillah, the couple's names, the date in both calendars, a young crescent moon. */
+/** The invite sentence follows the guest's name after a comma, so it starts in lower case (scripts without case are unchanged). */
+const afterName = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
 export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
   const root = useRef<HTMLElement>(null);
   const { t, pick, lang } = useLang();
@@ -76,7 +79,7 @@ export function Hero({ wedding: w, guestLine, revealed }: HeroProps) {
       </h1>
 
       <p data-hero="c" className="mx-auto mt-7 max-w-[32ch] text-[18px] leading-relaxed text-ink-2">
-        <span className="font-semibold text-ink">{guestLine}</span>{t("comma")}{t("heroInvite")}
+        <span className="font-semibold text-ink">{guestLine}</span>{t("comma")}{afterName(t("heroInvite"))}
         <span className="mt-3 block text-[16px] text-ink-2">
           {d.weekday}{t("comma")}{d.day} {d.month} {d.year}
           {hijri ? <span className="block text-ink-3">{hijri}</span> : null}

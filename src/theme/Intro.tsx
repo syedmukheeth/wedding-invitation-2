@@ -20,6 +20,10 @@ export interface IntroProps {
 /** The marble jaali photo is cut into cells (all from one image), so at rest it is the photograph. */
 const COLS = 10;
 const ROWS = 7;
+/** Each cell is this much wider and taller (percent of the box) than its share, so no hairline shows between cells. */
+const OVERLAP = 0.3;
+const CELL_W = 100 / COLS + OVERLAP;
+const CELL_H = 100 / ROWS + OVERLAP;
 
 /**
  * Nawabi dusk intro. A real backlit marble jaali fills the screen; on tap its cells
@@ -41,15 +45,20 @@ export function Intro({ wedding: w, guestLine, onOpenStart, onBurst, onReveal, o
       Array.from({ length: ROWS * COLS }, (_, i) => {
         const r = Math.floor(i / COLS);
         const c = i % COLS;
+        const left = (c * 100) / COLS;
+        const top = (r * 100) / ROWS;
         return {
           key: i,
           style: {
-            left: `${((c * 100) / COLS).toFixed(4)}%`,
-            top: `${((r * 100) / ROWS).toFixed(4)}%`,
-            width: `${(100 / COLS + 0.3).toFixed(4)}%`,
-            height: `${(100 / ROWS + 0.3).toFixed(4)}%`,
-            backgroundSize: `${COLS * 100}% ${ROWS * 100}%`,
-            backgroundPosition: `${((c / (COLS - 1)) * 100).toFixed(3)}% ${((r / (ROWS - 1)) * 100).toFixed(3)}%`,
+            left: `${left.toFixed(4)}%`,
+            top: `${top.toFixed(4)}%`,
+            width: `${CELL_W.toFixed(4)}%`,
+            height: `${CELL_H.toFixed(4)}%`,
+            // The photo always spans the whole box, measured against this slightly larger cell, so the
+            // overlapping edges of neighbouring cells show the same pixels and the pattern lines up.
+            backgroundSize: `${(10000 / CELL_W).toFixed(4)}% ${(10000 / CELL_H).toFixed(4)}%`,
+            // A percent position lines up that percent of the photo with that percent of the cell.
+            backgroundPosition: `${((left / (100 - CELL_W)) * 100).toFixed(4)}% ${((top / (100 - CELL_H)) * 100).toFixed(4)}%`,
           },
         };
       }),
