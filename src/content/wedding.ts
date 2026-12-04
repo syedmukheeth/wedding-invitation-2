@@ -9,7 +9,7 @@ import type { WeddingConfig } from "@/engine/types";
 const MAPS = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
 export const wedding: WeddingConfig = {
-  id: "faraz-weds-mehreen",
+  id: "farooq-weds-bench-ka-bazu-vali",
   sample: true,
   languages: ["en", "ur"],
   timeZone: "Asia/Kolkata",
@@ -18,9 +18,9 @@ export const wedding: WeddingConfig = {
   weddingDate: "2027-01-22",
 
   couple: {
-    a: { short: { en: "Faraz", ur: "فراز" }, full: { en: "Faraz Ahmed Siddiqui", ur: "فراز احمد صدیقی" } },
-    b: { short: { en: "Mehreen", ur: "مہرین" }, full: { en: "Mehreen Khan", ur: "مہرین خان" } },
-    hashtag: "#FarazAndMehreen",
+    a: { short: { en: "Farooq", ur: "فاروق" }, full: { en: "Farooq Ahmed Siddiqui", ur: "فاروق احمد صدیقی" } },
+    b: { short: { en: "Bench ka Bazu Vali", ur: "بینچ کا بازو والی" }, full: { en: "Bench ka Bazu Vali", ur: "بینچ کا بازو والی" } },
+    hashtag: "#FarooqAndBenchKaBazuVali",
   },
 
   invocation: { line: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ" },
@@ -47,12 +47,12 @@ export const wedding: WeddingConfig = {
     {
       label: { en: "The groom’s family", ur: "دولہا کا خاندان" },
       parents: { en: "Janab Imran Siddiqui and Mohtarma Nazia Siddiqui", ur: "جناب عمران صدیقی و محترمہ نازیہ صدیقی" },
-      child: { en: "Faraz Ahmed Siddiqui", ur: "فراز احمد صدیقی" },
+      child: { en: "Farooq Ahmed Siddiqui", ur: "فاروق احمد صدیقی" },
     },
     {
       label: { en: "The bride’s family", ur: "دلہن کا خاندان" },
       parents: { en: "Janab Arif Khan and Mohtarma Rukhsana Khan", ur: "جناب عارف خان و محترمہ رخسانہ خان" },
-      child: { en: "Mehreen Khan", ur: "مہرین خان" },
+      child: { en: "Bench ka Bazu Vali", ur: "بینچ کا بازو والی" },
     },
   ],
   hosts: {
