@@ -1,7 +1,7 @@
 import type { WeddingConfig } from "@/engine/types";
 
 /*
- * Design 2 sample: a South Asian Muslim wedding in Lucknow (Mehndi, Nikah, Walima).
+ * Design 2 sample: a South Asian Muslim wedding in Kurnool (Mehndi, Nikah, Walima).
  * Fictional couple and families. Modest imagery: no couple photographs.
  * Urdu and Arabic text need a native proofread before this layout is sold to a client.
  */
@@ -9,7 +9,7 @@ import type { WeddingConfig } from "@/engine/types";
 const MAPS = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
 export const wedding: WeddingConfig = {
-  id: "farooq-weds-bench-ka-bazu-vali",
+  id: "faroq-weds-bench-ka-bazu-vali",
   sample: true,
   languages: ["en", "ur"],
   timeZone: "Asia/Kolkata",
@@ -18,9 +18,9 @@ export const wedding: WeddingConfig = {
   weddingDate: "2027-01-22",
 
   couple: {
-    a: { short: { en: "Farooq", ur: "فاروق" }, full: { en: "Farooq Ahmed Siddiqui", ur: "فاروق احمد صدیقی" } },
+    a: { short: { en: "Faroq", ur: "فاروق" }, full: { en: "Faroq Shaik", ur: "فاروق شیخ" } },
     b: { short: { en: "Bench ka Bazu Vali", ur: "بینچ کا بازو والی" }, full: { en: "Bench ka Bazu Vali", ur: "بینچ کا بازو والی" } },
-    hashtag: "#FarooqAndBenchKaBazuVali",
+    hashtag: "#FaroqAndBenchKaBazuVali",
   },
 
   invocation: { line: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ" },
@@ -28,26 +28,26 @@ export const wedding: WeddingConfig = {
   preludeClip: { src: "/clips/moon.mp4", poster: "/clips/moon.webp", focus: "27% 50%" },
   heroImage: {
     src: "/photos/roomi-gate.webp",
-    alt: { en: "The Rumi Darwaza of Lucknow at dusk", ur: "شام کے وقت لکھنؤ کا رومی دروازہ" },
+    alt: { en: "A Mughal gateway at dusk", ur: "شام کے وقت ایک مغلیہ دروازہ" },
     width: 1200,
     height: 1600,
     focus: "50% 50%",
   },
-  city: { en: "Lucknow, Uttar Pradesh", ur: "لکھنؤ، اتر پردیش" },
+  city: { en: "Kurnool, Andhra Pradesh", ur: "کرنول، آندھرا پردیش" },
 
   invitation: {
-    en: "With the blessings of Allah and the duas of our elders, the Siddiqui and Khan families request the honour of your presence at the Nikah of their children.",
-    ur: "اللہ تعالیٰ کے فضل و کرم اور بزرگوں کی دعاؤں کے ساتھ، صدیقی اور خان خاندان آپ کو اپنے بچوں کے نکاح میں شرکت کی دعوت دیتے ہیں۔",
+    en: "With the blessings of Allah and the duas of our elders, the Shaik and Khan families request the honour of your presence at the Nikah of their children.",
+    ur: "اللہ تعالیٰ کے فضل و کرم اور بزرگوں کی دعاؤں کے ساتھ، شیخ اور خان خاندان آپ کو اپنے بچوں کے نکاح میں شرکت کی دعوت دیتے ہیں۔",
   },
   blessings: {
-    en: "With the duas of Janab Abdul Rasheed Siddiqui and Mohtarma Saeeda Begum, and Janab Muhammad Yusuf Khan (marhoom) and Mohtarma Zubaida Khatoon",
-    ur: "جناب عبدالرشید صدیقی و محترمہ سعیدہ بیگم، اور جناب محمد یوسف خان (مرحوم) و محترمہ زبیدہ خاتون کی دعاؤں کے ساتھ",
+    en: "With the duas of Janab Abdul Rasheed Shaik and Mohtarma Saeeda Begum, and Janab Muhammad Yusuf Khan (marhoom) and Mohtarma Zubaida Khatoon",
+    ur: "جناب عبدالرشید شیخ و محترمہ سعیدہ بیگم، اور جناب محمد یوسف خان (مرحوم) و محترمہ زبیدہ خاتون کی دعاؤں کے ساتھ",
   },
   families: [
     {
       label: { en: "The groom’s family", ur: "دولہا کا خاندان" },
-      parents: { en: "Janab Imran Siddiqui and Mohtarma Nazia Siddiqui", ur: "جناب عمران صدیقی و محترمہ نازیہ صدیقی" },
-      child: { en: "Farooq Ahmed Siddiqui", ur: "فاروق احمد صدیقی" },
+      parents: { en: "Janab Imran Shaik and Mohtarma Nazia Shaik", ur: "جناب عمران شیخ و محترمہ نازیہ شیخ" },
+      child: { en: "Faroq Shaik", ur: "فاروق شیخ" },
     },
     {
       label: { en: "The bride’s family", ur: "دلہن کا خاندان" },
@@ -58,8 +58,8 @@ export const wedding: WeddingConfig = {
   hosts: {
     label: { en: "With love from", ur: "منجانب" },
     names: {
-      en: "The Siddiqui and Khan families, with all relatives and friends",
-      ur: "صدیقی اور خان خاندان، تمام عزیز و اقارب",
+      en: "The Shaik and Khan families, with all relatives and friends",
+      ur: "شیخ اور خان خاندان، تمام عزیز و اقارب",
     },
   },
 
@@ -73,7 +73,7 @@ export const wedding: WeddingConfig = {
       dayOffset: -2,
       start: "18:00",
       end: "22:30",
-      venue: { name: { en: "Bagh-e-Noor Lawns", ur: "باغِ نور لان" }, address: { en: "Gomti Nagar, Lucknow", ur: "گومتی نگر، لکھنؤ" }, mapsUrl: MAPS("Gomti Nagar Lucknow") },
+      venue: { name: { en: "Bagh-e-Noor Lawns", ur: "باغِ نور لان" }, address: { en: "Nandyal Road, Kurnool", ur: "نندیال روڈ، کرنول" }, mapsUrl: MAPS("Nandyal Road Kurnool") },
       dressCode: { en: "Greens and yellows", ur: "سبز اور زرد" },
       swatch: "#6B8F3A",
       icon: "mehendi",
@@ -88,7 +88,7 @@ export const wedding: WeddingConfig = {
       start: "19:30",
       end: "23:30",
       highlight: { label: { en: "Rukhsati", ur: "رخصتی" }, time: "22:45" },
-      venue: { name: { en: "Noor Mahal", ur: "نور محل" }, address: { en: "Qaiserbagh, Lucknow", ur: "قیصر باغ، لکھنؤ" }, mapsUrl: MAPS("Qaiserbagh Lucknow") },
+      venue: { name: { en: "Noor Mahal", ur: "نور محل" }, address: { en: "Budhwarpet, Kurnool", ur: "بدھوار پیٹ، کرنول" }, mapsUrl: MAPS("Budhwarpet Kurnool") },
       dressCode: { en: "Traditional", ur: "روایتی" },
       swatch: "#C99A4E",
       icon: "nikah",
@@ -111,11 +111,11 @@ export const wedding: WeddingConfig = {
       dayOffset: 2,
       start: "20:00",
       end: "23:00",
-      venue: { name: { en: "The Awadh Courtyard", ur: "اودھ کورٹ یارڈ" }, address: { en: "Hazratganj, Lucknow", ur: "حضرت گنج، لکھنؤ" }, mapsUrl: MAPS("Hazratganj Lucknow") },
+      venue: { name: { en: "The Deccan Courtyard", ur: "دکن کورٹ یارڈ" }, address: { en: "Bellary Road, Kurnool", ur: "بلاری روڈ، کرنول" }, mapsUrl: MAPS("Bellary Road Kurnool") },
       dressCode: { en: "Formal", ur: "رسمی" },
       swatch: "#0F3B2E",
       icon: "walima",
-      what: { en: "The groom’s family hosts the feast that announces the marriage: Awadhi biryani, kababs and the couple’s first evening as hosts.", ur: "دولہا کے گھر والوں کی دعوت جو شادی کا اعلان ہے: اودھی بریانی، کباب، اور میزبان کی حیثیت سے دولہا دلہن کی پہلی شام۔" },
+      what: { en: "The groom’s family hosts the feast that announces the marriage: Deccani biryani, kababs and the couple’s first evening as hosts.", ur: "دولہا کے گھر والوں کی دعوت جو شادی کا اعلان ہے: دکنی بریانی، کباب، اور میزبان کی حیثیت سے دولہا دلہن کی پہلی شام۔" },
       yourPart: { en: "Come hungry, and bring your duas for the new home.", ur: "بھوکے آئیں، اور نئے گھر کے لیے دعائیں ساتھ لائیں۔" },
       clip: { src: "/clips/candles.mp4", poster: "/clips/candles.webp", focus: "50% 50%" },
     },
@@ -128,24 +128,24 @@ export const wedding: WeddingConfig = {
       icon: "plane",
       title: { en: "Getting there", ur: "کیسے پہنچیں" },
       body: {
-        en: "Chaudhary Charan Singh Airport (LKO) is about 15 km from Qaiserbagh. Send us your flight and we will arrange a car.",
-        ur: "چودھری چرن سنگھ ایئرپورٹ (LKO) قیصر باغ سے تقریباً 15 کلومیٹر دور ہے۔ اپنی پرواز کی تفصیل بھیجیں، ہم گاڑی کا انتظام کر دیں گے۔",
+        en: "Kurnool Airport at Orvakal is about 20 km from the city. Most guests fly into Hyderabad, about four hours away by road. Send us your flight and we will arrange a car.",
+        ur: "کرنول ایئرپورٹ (اوروکل) شہر سے تقریباً 20 کلومیٹر دور ہے۔ زیادہ تر مہمان حیدرآباد آتے ہیں، جو سڑک کے راستے تقریباً چار گھنٹے کا سفر ہے۔ اپنی پرواز کی تفصیل بھیجیں، ہم گاڑی کا انتظام کر دیں گے۔",
       },
     },
     {
       icon: "hotel",
       title: { en: "Where to stay", ur: "قیام" },
       body: {
-        en: "Rooms are held for our guests at two hotels in Hazratganj. Share your dates and we will confirm.",
-        ur: "حضرت گنج کے دو ہوٹلوں میں مہمانوں کے لیے کمرے مخصوص ہیں۔ اپنی تاریخیں بتائیں، ہم تصدیق کر دیں گے۔",
+        en: "Rooms are held for our guests at two hotels on Bellary Road. Share your dates and we will confirm.",
+        ur: "بلاری روڈ کے دو ہوٹلوں میں مہمانوں کے لیے کمرے مخصوص ہیں۔ اپنی تاریخیں بتائیں، ہم تصدیق کر دیں گے۔",
       },
     },
     {
       icon: "weather",
-      title: { en: "January nights", ur: "جنوری کی راتیں" },
+      title: { en: "January evenings", ur: "جنوری کی شامیں" },
       body: {
-        en: "Lucknow is cold after sunset, around 8°C. Bring a shawl for the evening functions.",
-        ur: "غروبِ آفتاب کے بعد لکھنؤ میں سردی ہوتی ہے، تقریباً 8 ڈگری۔ شام کی تقریبات کے لیے شال ساتھ رکھیں۔",
+        en: "Kurnool is warm by day and pleasant after sunset, around 18°C. A light shawl is enough for the evening functions.",
+        ur: "کرنول میں دن گرم اور شام خوشگوار ہوتی ہے، تقریباً 18 ڈگری۔ شام کی تقریبات کے لیے ہلکی شال کافی ہے۔",
       },
     },
     {
@@ -157,5 +157,5 @@ export const wedding: WeddingConfig = {
 
   rsvp: { enabled: true, deadlineDaysBefore: 14, maxGuests: 6 },
   closing: { en: "We await your presence, In sha Allah", ur: "ان شاء اللہ، آپ کی تشریف آوری کے منتظر" },
-  signOff: { en: "With love and duas, the Siddiqui and Khan families", ur: "محبت اور دعاؤں کے ساتھ، صدیقی اور خان خاندان" },
+  signOff: { en: "With love and duas, the Shaik and Khan families", ur: "محبت اور دعاؤں کے ساتھ، شیخ اور خان خاندان" },
 };

@@ -1,6 +1,6 @@
 # Wedding Invitation 2: Mughal Moonlight
 
-A cinematic wedding invitation website for a Muslim wedding in Lucknow. This is a sample invitation with a fictional couple, Farooq and Bench ka Bazu Vali.
+A cinematic wedding invitation website for a Muslim wedding in Kurnool. This is a sample invitation with a fictional couple, Faroq and Bench ka Bazu Vali.
 
 **What a guest sees**
 - **The jaali.** A real photograph of a carved marble jaali fills the screen. The guest taps, the screen dissolves tile by tile from the centre, and the camera moves into the Rumi Darwaza of Lucknow at dusk.
