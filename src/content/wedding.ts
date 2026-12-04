@@ -9,7 +9,7 @@ import type { WeddingConfig } from "@/engine/types";
 const MAPS = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
 export const wedding: WeddingConfig = {
-  id: "faroq-weds-bench-ka-bazu-vali",
+  id: "farooq-weds-bench-ka-bazu-vali",
   sample: true,
   languages: ["en", "ur"],
   timeZone: "Asia/Kolkata",
@@ -18,9 +18,9 @@ export const wedding: WeddingConfig = {
   weddingDate: "2027-01-22",
 
   couple: {
-    a: { short: { en: "Faroq", ur: "فاروق" }, full: { en: "Faroq Shaik", ur: "فاروق شیخ" } },
+    a: { short: { en: "Farooq", ur: "فاروق" }, full: { en: "Farooq Shaik", ur: "فاروق شیخ" } },
     b: { short: { en: "Bench ka Bazu Vali", ur: "بینچ کا بازو والی" }, full: { en: "Bench ka Bazu Vali", ur: "بینچ کا بازو والی" } },
-    hashtag: "#FaroqAndBenchKaBazuVali",
+    hashtag: "#FarooqAndBenchKaBazuVali",
   },
 
   invocation: { line: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ" },
@@ -47,7 +47,7 @@ export const wedding: WeddingConfig = {
     {
       label: { en: "The groom’s family", ur: "دولہا کا خاندان" },
       parents: { en: "Janab Imran Shaik and Mohtarma Nazia Shaik", ur: "جناب عمران شیخ و محترمہ نازیہ شیخ" },
-      child: { en: "Faroq Shaik", ur: "فاروق شیخ" },
+      child: { en: "Farooq Shaik", ur: "فاروق شیخ" },
     },
     {
       label: { en: "The bride’s family", ur: "دلہن کا خاندان" },
